@@ -34,3 +34,9 @@ Este registro foi acrescentado depois da execução, pois o commit inicial chama
 - A1-c: resultado observado: `IXSCAN`, `FETCH` e `LIMIT`, sem `SORT`, 31 chaves, 15 documentos examinados, 15 retornados.
 - A1-d: o índice ESR eliminou a ordenação em memória e examinou menos chaves neste conjunto.
 
+
+## C2 - Investigacao societaria e operacional (previsao antes da execucao)
+
+- CONTROLADA_POR aponta da empresa controlada para sua controladora; espero seguir as arestas de saida a partir de T19, por ate tres niveis.
+- C1 encontrou T15 e T5 como ligacoes diretas de T19; espero investigar essas empresas e eventuais controladoras indiretas.
+- Pelo cruzamento de empresas, vagoes, patios e datas, espero poucas correspondencias, na ordem de unidades, sem duplicatas.
