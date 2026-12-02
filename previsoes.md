@@ -25,3 +25,12 @@
 
 - No pipeline original, espero `COLLSCAN` sobre aproximadamente 400 mil documentos e nenhum uso útil de índice, pois o `$match` vem depois do `$limit`. O agrupamento deve criar até 20 grupos; o `$sort` em memória ocorrerá depois do limite e ordenará no máximo três grupos. Espero peso_soma igual a zero, porque `$sum: "peso_kg"` usa string literal, e de zero a três linhas finais após o filtro tardio.
 - No pipeline corrigido, espero que `$match` por carga use o índice de B1 iniciado por `carga` (se ele já tiver sido criado); nesse caso, estimo cerca de 100 mil chaves/documentos correspondentes a Milho. Sem esse índice, espero `COLLSCAN` de aproximadamente 400 mil documentos. Espero cinco grupos antes do `$sort` em memória e três linhas finais.
+## A1 — Registro retrospectivo (não é pré-registro)
+
+Este registro foi acrescentado depois da execução, pois o commit inicial chamado “previsão A1” não continha texto. Portanto, não comprova uma previsão feita antes de rodar A1.
+
+- A1-a: resultado observado: `COLLSCAN` e `SORT`, 400.000 documentos examinados, 0 chaves, 15 retornados.
+- A1-b: resultado observado: `IXSCAN`, `SORT` e `FETCH`, 10.103 chaves, 15 documentos examinados, 15 retornados.
+- A1-c: resultado observado: `IXSCAN`, `FETCH` e `LIMIT`, sem `SORT`, 31 chaves, 15 documentos examinados, 15 retornados.
+- A1-d: o índice ESR eliminou a ordenação em memória e examinou menos chaves neste conjunto.
+
