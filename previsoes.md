@@ -14,3 +14,9 @@
 
 - Com `{ _id: 0, vagao: 1 }` e o índice `{ operacao: 1, patio: 1, vagao: 1 }`, espero que o plano seja coberto (`IXSCAN`/`PROJECTION_COVERED`), com `totalDocsExamined: 0`, sem `SORT` e cerca de 16 mil resultados/chaves.
 - Sem `_id: 0`, espero que `_id` seja incluído implicitamente e provoque `FETCH`, com documentos examinados na ordem da quantidade retornada; não espero `SORT`.
+
+## B1 — Relatório gerencial por pátio (previsão antes da execução)
+
+- Espero que o índice `{ carga: 1, registrado_em: 1, patio: 1, peso_kg: 1 }` permita `IXSCAN` no `$match`, possivelmente seguido de `FETCH`.
+- Estimo cerca de 49 mil a 51 mil documentos e chaves examinados/encaminhados ao `$group`, pois o filtro seleciona Milho a partir de 2026-06-01.
+- Espero um `$sort` em memória após o agrupamento, sobre apenas cinco grupos, e três documentos no resultado final.
