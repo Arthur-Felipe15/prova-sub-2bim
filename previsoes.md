@@ -1,4 +1,6 @@
-## A2 — Ocorrência geoespacial (previsão antes da execução)
+## A2 - Registro retrospectivo (nao comprova pre-registro)
+
+Esta previsao foi versionada junto com as evidencias de A2, nao em um commit anterior a execucao.
 
 - Antes do índice `2dsphere`, espero que a consulta `$near` falhe por ausência de índice geoespacial.
 - Depois do índice, espero um plano geoespacial (`GEO_NEAR_2DSPHERE` ou `IXSCAN`) seguido da leitura dos documentos correspondentes, sem estágio `SORT` em memória, pois `$near` já ordena por proximidade.

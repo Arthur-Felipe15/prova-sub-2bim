@@ -15,6 +15,8 @@
 - O explain depois do índice mostrou `LIMIT` com `GEO_NEAR_2DSPHERE`, usando `IXSCAN` e `FETCH`; não houve estágio `SORT` separado.
 - Métricas: `totalKeysExamined: 58`, `totalDocsExamined: 22`, `nReturned: 12`, `executionTimeMillis: 5`.
 
+- Auditoria do pre-registro: a previsao de A2 foi adicionada no mesmo commit das evidencias, portanto o historico nao comprova que ela antecedeu a execucao.
+
 ## A3 — Retenção TTL
 
 - A consulta encontrou `coletado_em` do tipo string ISO; a lista inicial de índices mostrava apenas `_id_`.
