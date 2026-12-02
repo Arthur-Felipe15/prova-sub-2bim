@@ -9,3 +9,8 @@
 - Espero encontrar `coletado_em` armazenado como `string` ISO, em vez de BSON `Date`.
 - Minha hipótese é que o TTL não expira esses registros porque o campo precisa conter valores BSON `Date` para a expiração automática.
 - Espero que o índice TTL de 3.888.000 segundos seja aplicável a eventos novos gravados como BSON `Date`; não espero que converta os registros antigos em string.
+
+## A4 — Consulta coberta de triagem (previsão antes da execução)
+
+- Com `{ _id: 0, vagao: 1 }` e o índice `{ operacao: 1, patio: 1, vagao: 1 }`, espero que o plano seja coberto (`IXSCAN`/`PROJECTION_COVERED`), com `totalDocsExamined: 0`, sem `SORT` e cerca de 16 mil resultados/chaves.
+- Sem `_id: 0`, espero que `_id` seja incluído implicitamente e provoque `FETCH`, com documentos examinados na ordem da quantidade retornada; não espero `SORT`.
