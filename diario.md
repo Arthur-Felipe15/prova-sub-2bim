@@ -38,9 +38,9 @@
 - O pipeline corrigido retornou P2 (20.159 despachos; peso total 957.478.298), P3 (20.110; 956.389.378) e P1 (20.093; 951.171.287).
 - A causa principal observada no código original é o uso de `"peso_kg"` em vez de `"$peso_kg"`, além do `$limit` antes de `$sort` e do filtro de carga depois do limite.
 
-## Parte C — Neo4j
+## Parte C - Neo4j
 
-- C1:
-- C2:
-- C3:
-- Preencher após executar a carga, as consultas e registrar as saídas reais.
+- A carga especifica do RA foi gerada em neo4j/malha.cypher e executada no contêiner neo4j-lab.
+- C1: a consulta retornou duas ligações diretas de T19: (T19)-[:CONTROLADA_POR {pct: 45}]->(T15) e (T19)-[:CONTROLADA_POR {pct: 58}]->(T5). O destino da relação é a controladora.
+- C2: ainda não executada. A previsão será commitada antes da consulta; preencher com o resultado real depois.
+- C3: ainda não executada. Executar após C1/C2 e registrar evidências antes/depois de cada trecho, mantendo LIMIT 20 no trecho ii e interrompendo após 30 segundos.

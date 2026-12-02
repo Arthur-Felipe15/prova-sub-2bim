@@ -1,0 +1,14 @@
+flowchart LR
+  T["Transportadora<br/>cnpj, nome, bloqueada"]
+  V["Vagao<br/>codigo, carga"]
+  P["Patio<br/>nome"]
+
+  T19["Transportadora T19<br/>bloqueada: true"]
+  T15["Transportadora 15<br/>cnpj: T15"]
+  T5["Transportadora 5<br/>cnpj: T5"]
+
+  T19 -- "CONTROLADA_POR<br/>pct: 45" --> T15
+  T19 -- "CONTROLADA_POR<br/>pct: 58" --> T5
+  V -- "OPERADO_POR" --> T
+  V -- "CIRCULOU_EM<br/>data" --> P
+  V1["Vagao de tras"] -- "ACOPLADO_ATRAS_DE" --> V2["Vagao a frente"]
