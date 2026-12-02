@@ -20,3 +20,8 @@
 - Espero que o índice `{ carga: 1, registrado_em: 1, patio: 1, peso_kg: 1 }` permita `IXSCAN` no `$match`, possivelmente seguido de `FETCH`.
 - Estimo cerca de 49 mil a 51 mil documentos e chaves examinados/encaminhados ao `$group`, pois o filtro seleciona Milho a partir de 2026-06-01.
 - Espero um `$sort` em memória após o agrupamento, sobre apenas cinco grupos, e três documentos no resultado final.
+
+## B2 — Debug arquitetural (previsão antes da execução)
+
+- No pipeline original, espero `COLLSCAN` sobre aproximadamente 400 mil documentos e nenhum uso útil de índice, pois o `$match` vem depois do `$limit`. O agrupamento deve criar até 20 grupos; o `$sort` em memória ocorrerá depois do limite e ordenará no máximo três grupos. Espero peso_soma igual a zero, porque `$sum: "peso_kg"` usa string literal, e de zero a três linhas finais após o filtro tardio.
+- No pipeline corrigido, espero que `$match` por carga use o índice de B1 iniciado por `carga` (se ele já tiver sido criado); nesse caso, estimo cerca de 100 mil chaves/documentos correspondentes a Milho. Sem esse índice, espero `COLLSCAN` de aproximadamente 400 mil documentos. Espero cinco grupos antes do `$sort` em memória e três linhas finais.
