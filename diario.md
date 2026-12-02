@@ -42,5 +42,5 @@
 
 - A carga especifica do RA foi gerada em neo4j/malha.cypher e executada no contêiner neo4j-lab.
 - C1: a consulta retornou duas ligações diretas de T19: (T19)-[:CONTROLADA_POR {pct: 45}]->(T15) e (T19)-[:CONTROLADA_POR {pct: 58}]->(T5). O destino da relação é a controladora.
-- C2: ainda não executada. A previsão será commitada antes da consulta; preencher com o resultado real depois.
+- C2: após o commit da previsão, a consulta seguiu CONTROLADA_POR no sentido de saída a partir de T19 e retornou quatro correspondências sem duplicatas: Transportadora 0/V7/P4/2026-11-20; Transportadora 14/V61/P2/2026-11-11; Transportadora 15/V58/P2/2026-11-03; Transportadora 5/V89/P2/2026-11-11.
 - C3: ainda não executada. Executar após C1/C2 e registrar evidências antes/depois de cada trecho, mantendo LIMIT 20 no trecho ii e interrompendo após 30 segundos.
