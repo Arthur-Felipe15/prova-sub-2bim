@@ -1,0 +1,1 @@
+A consulta original retornou zero linhas; o cypher-shell não imprimiu tabela de resultados.

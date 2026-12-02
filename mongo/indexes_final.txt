@@ -1,0 +1,65 @@
+TELEMETRIA
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      coletado_em: 1
+    },
+    name: 'ttl_coletado_em_45_dias',
+    expireAfterSeconds: 3888000
+  }
+]
+DESPACHOS
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      patio: 1,
+      carga: 1,
+      peso_kg: -1,
+      registrado_em: 1
+    },
+    name: 'a1_esr'
+  },
+  {
+    v: 2,
+    key: {
+      coordenada: '2dsphere'
+    },
+    name: 'a2_coordenada_2dsphere',
+    '2dsphereIndexVersion': 3
+  },
+  {
+    v: 2,
+    key: {
+      operacao: 1,
+      patio: 1,
+      vagao: 1
+    },
+    name: 'a4_triagem_coberta'
+  },
+  {
+    v: 2,
+    key: {
+      carga: 1,
+      registrado_em: 1,
+      patio: 1,
+      peso_kg: 1
+    },
+    name: 'b1_carga_data_relatorio'
+  }
+]

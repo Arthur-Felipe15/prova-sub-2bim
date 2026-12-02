@@ -19,7 +19,7 @@
 
 - A consulta encontrou `coletado_em` do tipo string ISO; a lista inicial de índices mostrava apenas `_id_`.
 - O script solicitou índice TTL com `expireAfterSeconds: 3888000`.
-- **Verificação pendente:** confirmar com `db.telemetria.getIndexes()` que o índice TTL ficou criado. A aplicação precisa gravar novos valores de `coletado_em` como BSON `Date`; o tipo string não é convertido pelo índice.
+- Verificação TTL concluída: getIndexes mostrou ttl_coletado_em_45_dias em coletado_em com expireAfterSeconds: 3888000. Os documentos amostrados continuam com coletado_em como string ISO; a aplicação deve gravar eventos novos como BSON Date.nfirmar com `db.telemetria.getIndexes()` que o índice TTL ficou criado. A aplicação precisa gravar novos valores de `coletado_em` como BSON `Date`; o tipo string não é convertido pelo índice.
 
 ## A4 — Consulta coberta de triagem
 
@@ -40,7 +40,11 @@
 
 ## Parte C - Neo4j
 
-- A carga especifica do RA foi gerada em neo4j/malha.cypher e executada no contêiner neo4j-lab.
-- C1: a consulta retornou duas ligações diretas de T19: (T19)-[:CONTROLADA_POR {pct: 45}]->(T15) e (T19)-[:CONTROLADA_POR {pct: 58}]->(T5). O destino da relação é a controladora.
-- C2: após o commit da previsão, a consulta seguiu CONTROLADA_POR no sentido de saída a partir de T19 e retornou quatro correspondências sem duplicatas: Transportadora 0/V7/P4/2026-11-20; Transportadora 14/V61/P2/2026-11-11; Transportadora 15/V58/P2/2026-11-03; Transportadora 5/V89/P2/2026-11-11.
-- C3: ainda não executada. Executar após C1/C2 e registrar evidências antes/depois de cada trecho, mantendo LIMIT 20 no trecho ii e interrompendo após 30 segundos.
+- A carga especifica do RA foi gerada em neo4j/malha.cypher e importada no contêiner neo4j-lab.
+- C1: T19 tem duas ligações diretas: T19-[:CONTROLADA_POR {pct:45}]->T15 e T19-[:CONTROLADA_POR {pct:58}]->T5.
+- C2: após o commit da previsão, a consulta retornou quatro correspondências sem duplicatas: Transportadora 0/V7/P4/2026-11-20; Transportadora 14/V61/P2/2026-11-11; Transportadora 15/V58/P2/2026-11-03; Transportadora 5/V89/P2/2026-11-11.
+- C3(i): CREATE elevou T1 e T2 de um nó cada para dois; após a limpeza voltaram a um nó cada; a versão com MERGE deixou uma aresta pct 40 e não recriou nós.
+- C3(ii): a consulta original com LIMIT 20 retornou 20 linhas com nomes repetidos. A correção direcional, limitada a três níveis e com DISTINCT retornou seis transportadoras.
+- C3(iii): a consulta original não retornou linhas; a correção no sentido inverso retornou V1, V2 e V3.
+- C3(iv): count(v) contou P5=12, P2=12, P1=10, P3=7, P4=11 linhas de circulação; count(DISTINCT v) contou P5=10, P2=11, P1=9, P3=6, P4=10 vagões distintos.
+- Os códigos e saídas antes/depois estão em neo4j/C3_*.cypher, neo4j/C3_*.txt e neo4j/C3_evidencias.md.
